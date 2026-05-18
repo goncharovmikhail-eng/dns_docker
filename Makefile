@@ -13,6 +13,14 @@ build:
 	docker compose build
 	docker compose up -d
 
+reload:
+	@docker compose down ; \
+	docker compose up -d
+
+add:
+	@python3 render_zones.py ; \
+	$(MAKE) reload
+
 git:
 	@echo "[3] Работа с git..."
 

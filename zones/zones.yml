@@ -28,6 +28,9 @@ crafttech:
   - name: media.express
     type: A
     value: 192.168.1.254
+  - name: bots.express
+    type: A
+    value: 192.168.1.231
   - name: '@'
     type: A
     value: 192.168.1.161
@@ -38,4 +41,6 @@ crafttech:
   ptr:
     '161': ns.crafttech.
     '198': back.express.crafttech.
+    '231': bots.express.crafttech.
     '254': media.express.crafttech.
+
