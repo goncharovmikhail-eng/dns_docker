@@ -4,14 +4,22 @@ clean:
 	rm -rf zones/*/
 build:
 	@echo "[1] Генерация конфигураций..."
-	python3 gen_in_yml.py
-	python3 render_zones.py
+	python3 gen_in_yml.py ; \
+	python3 render_zones.py ; \
 	python3 generate_named_conf.py
 
-	@echo "[2] Сборка и запуск контейнеров..."
-	docker compose down 2>/dev/null || true
-	docker compose build
+	@echo "[2] Сборка и запуск контейнеров..." ; \
+	docker compose down 2>/dev/null || true ; \
+	docker compose build ; \
 	docker compose up -d
+
+reload:
+	@docker compose down ; \
+    docker compose up -d
+
+add:
+	@python3 render_zones.py ; \
+    $(MAKE) reload
 
 git:
 	@echo "[3] Работа с git..."
